@@ -1,22 +1,27 @@
 # Balorant — Breach Protocol
 
-An original browser-based 3D tactical arena prototype. Balorant is an independent project and is not affiliated with or endorsed by Riot Games. Its characters, weapons, map, interface, and visual design are original and do not use Valorant's proprietary assets or branding.
+An original browser-based 3D tactical arena. This project is independent and is not affiliated with or endorsed by Riot Games. Characters, abilities, weapons, map geometry, interface, and visual design are original.
 
-## Run locally
+## Run
 
-Serve `index.html` from a local HTTP server and open it in a modern browser with WebGL enabled. The page loads Three.js, PeerJS, and fonts from CDNs, so internet access is required. No build step is required.
+Serve `index.html` from a local HTTP server in a modern WebGL browser. Three.js, PeerJS, and fonts load from CDNs, so internet access is required. No build step is needed.
 
-## 5v5 lobby
+## Match flow and agents
 
-- **Start 5v5 Queue** starts a local match lobby. After 30 seconds, AI bots fill every remaining slot to make two five-player teams.
-- **Host Friend Lobby** creates a PeerJS room. Share the displayed room code; friends can enter it in the join field. The host stays authoritative and needs to remain connected.
-- Players are assigned to the smaller team when they join. Lobby rosters show human and bot slots. Ten human players start the match early.
-- PeerJS/WebRTC is peer-to-peer networking, not dedicated matchmaking. Publicly accessible PeerJS signaling and networks that allow WebRTC are required. This prototype is not a production anti-cheat or ranked game service.
+Start the 5v5 queue or host a friend room. The lobby waits up to 30 seconds for humans, then fills open team slots with AI bots. Before each round, the agent select screen lets you choose and lock one of four original agents:
+
+- **Vex — Duelist:** Q Blink (short reposition), E Arc Bolt (nearby burst).
+- **Luma — Sentinel:** Q Field Mend (restore health), E team-anchor burst.
+- **Rift — Controller:** Q Phase Dash, E wider gravity/slow burst.
+- **Sol — Initiator:** Q Flare, E Recon Pulse.
+
+Q (or Shift) and E activate the selected kit. Agent selection reappears before every round.
 
 ## Controls
 
 - **WASD** move, **mouse** aim, **left click** fire
-- **Shift / Q** dash, **E** pulse, **R** reload
-- **Esc** toggles pause / pointer-lock release
+- **Q / Shift** agent Q ability; **E** agent E ability
+- **R** reload; **F** hold to plant the pulse core at the marked site
+- **Esc** pause and release the pointer
 
-Character movement, weapon recoil, muzzle flash, footsteps/bob, procedural arena lighting, hit effects, and simple physics debris are implemented in-browser. All names, models, sounds, and arena geometry are original.
+The rifle and agents are procedural 3D models. Reload animates the magazine, weapon tilt, slide, and chambering; movement uses camera bob and character limb animation. Effects, lighting, and ragdoll-like debris are generated in-browser. Multiplayer rooms use peer-to-peer WebRTC through PeerJS and are a prototype, not a dedicated matchmaking or authoritative production service.
