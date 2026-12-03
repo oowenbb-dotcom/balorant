@@ -1,24 +1,22 @@
 # Balorant — Breach Protocol
 
-An original, browser-based 3D tactical arena prototype. Balorant is an independent project and is not affiliated with or endorsed by Riot Games or any other game publisher. Its characters, weapon names, map layout, interface, and visual design are original; it does not use another game's proprietary characters, maps, art, or branding.
+An original browser-based 3D tactical arena prototype. Balorant is an independent project and is not affiliated with or endorsed by Riot Games. Its characters, weapons, map, interface, and visual design are original and do not use Valorant's proprietary assets or branding.
 
-## Run
+## Run locally
 
-Open `index.html` in a modern browser with WebGL enabled. The app is a static page and has no build step. It loads Three.js, PeerJS, and display fonts from public CDNs, so an internet connection is needed for those assets and online play. For local testing, serve the repository with any static HTTP server rather than opening the file directly.
+Serve `index.html` from a local HTTP server and open it in a modern browser with WebGL enabled. The page loads Three.js, PeerJS, and fonts from CDNs, so internet access is required. No build step is required.
+
+## 5v5 lobby
+
+- **Start 5v5 Queue** starts a local match lobby. After 30 seconds, AI bots fill every remaining slot to make two five-player teams.
+- **Host Friend Lobby** creates a PeerJS room. Share the displayed room code; friends can enter it in the join field. The host stays authoritative and needs to remain connected.
+- Players are assigned to the smaller team when they join. Lobby rosters show human and bot slots. Ten human players start the match early.
+- PeerJS/WebRTC is peer-to-peer networking, not dedicated matchmaking. Publicly accessible PeerJS signaling and networks that allow WebRTC are required. This prototype is not a production anti-cheat or ranked game service.
 
 ## Controls
 
-- **WASD** — move
-- **Mouse** — look and aim
-- **Left click** — fire
-- **Shift / Q** — dash
-- **E** — repulsor pulse
-- **Hold F** — plant the pulse core at the marked site
-- **R** — reload
-- **Esc** — pause
+- **WASD** move, **mouse** aim, **left click** fire
+- **Shift / Q** dash, **E** pulse, **R** reload
+- **Esc** toggles pause / pointer-lock release
 
-## Multiplayer
-
-Select **Host Co-op**, then share the displayed room code. A friend enters that code under **Join a Friend's Room**. The prototype uses peer-to-peer WebRTC through PeerJS; it does not include dedicated matchmaking or authoritative game servers, and the host needs to stay connected. Players may need a network that permits WebRTC connections.
-
-Graphics use custom procedural geometry, real-time lighting and shadows, original arena geometry, first-person weapon modeling, and animated characters. Sound effects are synthesized in-browser; no downloaded game audio is used. Hit reactions use simple physics-driven debris rather than character-specific or proprietary ragdoll assets.
+Character movement, weapon recoil, muzzle flash, footsteps/bob, procedural arena lighting, hit effects, and simple physics debris are implemented in-browser. All names, models, sounds, and arena geometry are original.
