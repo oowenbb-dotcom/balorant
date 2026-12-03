@@ -1,27 +1,24 @@
 # Balorant — Breach Protocol
 
-An original browser-based 3D tactical arena. This project is independent and is not affiliated with or endorsed by Riot Games. Characters, abilities, weapons, map geometry, interface, and visual design are original.
+Balorant is an original browser-based tactical round-game prototype. It is an independent project and is not affiliated with or endorsed by Riot Games. Its characters, weapons, maps, art direction, and game content are original.
 
-## Run
+## GitHub Pages
 
-Serve `index.html` from a local HTTP server in a modern WebGL browser. Three.js, PeerJS, and fonts load from CDNs, so internet access is required. No build step is needed.
+This is a static site split into maintainable files: `index.html`, `styles.css`, and `src/game.js`. Enable GitHub Pages for the repository's `main` branch (root), then open the published site. No build step is required. The browser loads Three.js and fonts from CDNs, so internet access and WebGL support are required.
 
-## Match flow and agents
+## Round flow
 
-Start the 5v5 queue or host a friend room. The lobby waits up to 30 seconds for humans, then fills open team slots with AI bots. Before each round, the agent select screen lets you choose and lock one of four original agents:
-
-- **Vex — Duelist:** Q Blink (short reposition), E Arc Bolt (nearby burst).
-- **Luma — Sentinel:** Q Field Mend (restore health), E team-anchor burst.
-- **Rift — Controller:** Q Phase Dash, E wider gravity/slow burst.
-- **Sol — Initiator:** Q Flare, E Recon Pulse.
-
-Q (or Shift) and E activate the selected kit. Agent selection reappears before every round.
+1. Pick one of four original agents before each round: Vex, Luma, Rift, or Sol.
+2. Buy during the preparation phase: rifle, burst carbine, armor, ammunition, and ability charges. Spend credits earned from round outcomes and eliminations.
+3. Attackers breach one of two sites and hold **F** to plant. Defenders stop the plant, eliminate the attacking squad, or hold **F** near the planted core to disarm it.
+4. Attackers win by eliminating defenders, or by planting and surviving until detonation. Defenders win by eliminating attackers before the plant, defusing, or surviving the round timer.
+5. Teams swap sides after round 12. First to 13 wins. Unrated draws at 12–12; Competitive uses overtime with a two-round lead.
 
 ## Controls
 
 - **WASD** move, **mouse** aim, **left click** fire
-- **Q / Shift** agent Q ability; **E** agent E ability
-- **R** reload; **F** hold to plant the pulse core at the marked site
-- **Esc** pause and release the pointer
+- **Q / E** use your selected agent kit, **R** reload
+- **F** hold at a site to plant/defuse, **Shift** walk
+- **1–4** quick-buy first four shop items; **Esc** release pointer lock
 
-The rifle and agents are procedural 3D models. Reload animates the magazine, weapon tilt, slide, and chambering; movement uses camera bob and character limb animation. Effects, lighting, and ragdoll-like debris are generated in-browser. Multiplayer rooms use peer-to-peer WebRTC through PeerJS and are a prototype, not a dedicated matchmaking or authoritative production service.
+Matches currently fill both 5-player teams with local AI opponents/teammates. Online multiplayer room synchronization is not implemented in this round-flow refactor; the prototype runs locally in the browser.
