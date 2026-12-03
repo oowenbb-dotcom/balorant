@@ -1,24 +1,29 @@
 # Balorant — Breach Protocol
 
-Balorant is an original browser-based tactical round-game prototype. It is an independent project and is not affiliated with or endorsed by Riot Games. Its characters, weapons, maps, art direction, and game content are original.
+Balorant is an original browser-based tactical game prototype, independent of and not affiliated with Riot Games. Its characters, weapons, maps, meshes, visual design, and sound effects are original. The art aims for a polished, stylized tactical-shooter feel without copying proprietary game assets.
 
 ## GitHub Pages
 
-This is a static site split into maintainable files: `index.html`, `styles.css`, and `src/game.js`. Enable GitHub Pages for the repository's `main` branch (root), then open the published site. No build step is required. The browser loads Three.js and fonts from CDNs, so internet access and WebGL support are required.
+The static site is split into `index.html`, `styles.css`, `src/game.js`, and `src/models.js`. Publish from the `main` branch root in GitHub Pages. No build step is required. Three.js and fonts are loaded from CDNs; a modern browser with WebGL and internet access is required.
 
-## Round flow
+## Visuals
 
-1. Pick one of four original agents before each round: Vex, Luma, Rift, or Sol.
-2. Buy during the preparation phase: rifle, burst carbine, armor, ammunition, and ability charges. Spend credits earned from round outcomes and eliminations.
-3. Attackers breach one of two sites and hold **F** to plant. Defenders stop the plant, eliminate the attacking squad, or hold **F** near the planted core to disarm it.
-4. Attackers win by eliminating defenders, or by planting and surviving until detonation. Defenders win by eliminating attackers before the plant, defusing, or surviving the round timer.
-5. Teams swap sides after round 12. First to 13 wins. Unrated draws at 12–12; Competitive uses overtime with a two-round lead.
+- Original, procedural agent meshes with armor, visor, backpack, weapon, health indicator, and animated limbs.
+- A detailed first-person rifle mesh with receiver, handguard, barrel, sight, magazine, slide, muzzle flash, firing recoil, and a timed reload animation.
+- A custom tactical arena with two sites, cover lanes, concrete walls, glass panels, trim, site markers, lighting, fog, shadows, and a minimap.
+- Local sound synthesis and simple physics-driven elimination debris.
+
+These are runtime-created 3D models rather than downloaded proprietary assets. To use higher-detail artist-made meshes later, replace the procedural builders in `src/models.js` with properly licensed GLB/GLTF assets.
+
+## Match loop
+
+Choose an original agent before each round, buy equipment during preparation, then play attacker versus defender rounds. Attackers plant the pulse core at either marked site. Defenders can stop the plant, eliminate attackers before the plant, defuse the planted core, or win when the round timer expires. Teams switch sides after round 12. First to 13 wins; Unrated draws at 12–12 and Competitive uses a two-round overtime lead.
 
 ## Controls
 
 - **WASD** move, **mouse** aim, **left click** fire
-- **Q / E** use your selected agent kit, **R** reload
-- **F** hold at a site to plant/defuse, **Shift** walk
-- **1–4** quick-buy first four shop items; **Esc** release pointer lock
+- **Q / E** use agent abilities, **R** reload
+- **F** hold at a site to plant or defuse, **Shift** walk
+- **1–4** quick-buy the first four items
 
-Matches currently fill both 5-player teams with local AI opponents/teammates. Online multiplayer room synchronization is not implemented in this round-flow refactor; the prototype runs locally in the browser.
+The current match uses local AI teammates and opponents. It is a visual/gameplay prototype, not a production online service.
